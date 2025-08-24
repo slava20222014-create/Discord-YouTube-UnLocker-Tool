@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord & YouTube UnLocker Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366F1;
+            --primary-dark: #4F46E5;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --darker: #111827;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --accent: #8B5CF6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 80px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: inline-block;
+            background: linear-gradient(45deg, #fff, #E0E7FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--darker);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--darker);
+        }
+        
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Options */
+        .options {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #F9FAFB, #F3F4F6);
+        }
+        
+        .options-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .option-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+        
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            background: #F9FAFB;
+            transition: all 0.3s ease;
+        }
+        
+        .option-item:hover {
+            background: #F3F4F6;
+            transform: translateX(5px);
+        }
+        
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .option-text {
+            font-weight: 500;
+        }
+        
+        /* Log Section */
+        .log-section {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .log-container {
+            background: var(--darker);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            font-family: 'Courier New', monospace;
+            margin-top: 30px;
+            max-width: 900px;
+            margin: 30px auto 0;
+        }
+        
+        .log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .log-title {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .log-content {
+            height: 200px;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 0.9rem;
+            color: #E5E7EB;
+        }
+        
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        
+        .timestamp {
+            color: var(--secondary);
+        }
+        
+        /* Reviews */
+        .reviews {
+            padding: 80px 0;
+            background: linear-gradient(to bottom, #F9FAFB, #F3F4F6);
+        }
+        
+        .reviews-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .review-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 50px;
+        }
+        
+        .review-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .review-text {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .reviewer {
+            display: flex;
+            align-items: center;
+        }
+        
+        .reviewer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 12px;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .reviewer-name {
+            font-weight: 600;
+            color: var(--darker);
+        }
+        
+        .reviewer-date {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .footer-text {
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+        
+        .footer-copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .features-grid, .review-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-container {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Discord & YouTube UnLocker</div>
+                <p class="subtitle">Разблокируй Discord или YouTube или все вместе! Простой и эффективный инструмент для обхода ограничений.</p>
+                <div class="header-buttons">
+                    <button class="btn btn-primary"><i class="fas fa-download"></i> Скачать сейчас</button>
+                    <button class="btn btn-secondary"><i class="fas fa-info-circle"></i> Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают наш инструмент</h2>
+            <p class="section-subtitle">Мощный и простой в использовании инструмент для разблокировки доступа к популярным платформам</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Мгновенная разблокировка</h3>
+                    <p class="feature-desc">Получите доступ к заблокированным ресурсам в один клик без сложных настроек</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Безопасность</h3>
+                    <p class="feature-desc">Ваши данные защищены. Мы не сохраняем историю ваших действий</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Автоматическое обновление</h3>
+                    <p class="feature-desc">Программа автоматически обновляется для поддержания эффективности</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Options -->
+    <section class="options">
+        <div class="container">
+            <h2 class="section-title">Выберите вариант подключения</h2>
+            <p class="section-subtitle">Настройте инструмент под свои потребности</p>
+            
+            <div class="options-container">
+                <div class="option-list">
+                    <div class="option-item">
+                        <div class="option-icon">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <div class="option-text">
+                            <strong>Только Discord</strong> - разблокирует доступ только к Discord
+                        </div>
+                    </div>
+                    
+                    <div class="option-item">
+                        <div class="option-icon">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div class="option-text">
+                            <strong>Только YouTube</strong> - разблокирует доступ только к YouTube
+                        </div>
+                    </div>
+                    
+                    <div class="option-item">
+                        <div class="option-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="option-text">
+                            <strong>Discord и YouTube</strong> - полная разблокировка обоих сервисов
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Log Section -->
+    <section class="log-section">
+        <div class="container">
+            <h2 class="section-title">Журнал выполнения</h2>
+            <p class="section-subtitle">Мониторинг работы приложения в реальном времени</p>
+            
+            <div class="log-container">
+                <div class="log-header">
+                    <div class="log-title">system.log</div>
+                    <div class="log-status">Active</div>
+                </div>
+                <div class="log-content">
+                    <div class="log-entry"><span class="timestamp">[000000]</span> Программа инициализирована</div>
+                    <div class="log-entry"><span class="timestamp">[000000]</span> Тема: Темная (фиксированная)</div>
+                    <div class="log-entry"><span class="timestamp">[124938]</span> Программа инициализирована</div>
+                    <div class="log-entry"><span class="timestamp">[124938]</span> Тема: Темная (фиксированная)</div>
+                    <div class="log-entry"><span class="timestamp">[124938]</span> Проверка обновлений...</div>
+                    <div class="log-entry"><span class="timestamp">[124938]</span> Обновлений не найдено</div>
+                    <div class="log-entry"><span class="timestamp">[124939]</span> Загрузка конфигурации</div>
+                    <div class="log-entry"><span class="timestamp">[124940]</span> Готово к работе</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы пользователей</h2>
+            <p class="section-subtitle">Что говорят люди о нашем инструменте</p>
+            
+            <div class="reviews-container">
+                <div class="review-cards">
+                    <div class="review-card">
+                        <p class="review-text">"Использую в университетской сети. Работает безупречно! Никаких проблем с доступом к Discord."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">N</div>
+                            <div class="reviewer-info">
+                                <div class="reviewer-name">Ne0nShadow</div>
+                                <div class="reviewer-date">15.08.2023</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <p class="review-text">"Лучший инструмент для обхода блокировок! Простой, эффективный и без лишних настроек."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">C</div>
+                            <div class="reviewer-info">
+                                <div class="reviewer-name">CyberGhost</div>
+                                <div class="reviewer-date">22.08.2023</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <p class="review-text">"Пользуюсь несколько месяцев. Ни одного сбоя! Отлично работает даже при низкой скорости интернета."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">D</div>
+                            <div class="reviewer-info">
+                                <div class="reviewer-name">DarkWebSurfer</div>
+                                <div class="reviewer-date">05.09.2023</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Готовы начать?</h2>
+            <p class="cta-subtitle">Скачайте наш инструмент и получите доступ к заблокированным ресурсам прямо сейчас</p>
+            <button class="btn btn-primary"><i class="fas fa-download"></i> Скачать приложение</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">UnLocker Tool</div>
+                <p class="footer-text">Мощный инструмент для разблокировки Discord и YouTube. Простота использования и эффективность в одном решении.</p>
+                <p class="footer-copyright">Made by MusicGamer777 | &copy; 2025 Discord & YouTube UnLocker Tool</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Имитация работы журнала
+        setInterval(() => {
+            const logContent = document.querySelector('.log-content');
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + 
+                         now.getMinutes().toString().padStart(2, '0') + 
+                         now.getSeconds().toString().padStart(2, '0');
+            
+            if (Math.random() > 0.7) {
+                const messages = [
+                    "Фоновая проверка соединения",
+                    "Мониторинг сетевой активности",
+                    "Проверка обновлений блокаторов",
+                    "Сканирование на наличие ограничений",
+                    "Оптимизация параметров подключения"
+                ];
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                
+                const logEntry = document.createElement('div');
+                logEntry.className = 'log-entry';
+                logEntry.innerHTML = `<span class="timestamp">[${time}]</span> ${randomMessage}`;
+                
+                logContent.appendChild(logEntry);
+                logContent.scrollTop = logContent.scrollHeight;
+            }
+        }, 5000);
+        
+        // Обработчики для кнопок
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', () => {
+                alert('Функция скачивания будет реализована в полной версии сайта. Здесь будет предложение скачать HTA-приложение.');
+            });
+        });
+    </script>
+</body>
+</html>
